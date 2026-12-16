@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Little Coders’ Robot Quest</title>
+<meta name="claude:search" content="A classroom ICT screen and game for young learners using PictoBlox Junior, with a lesson dashboard, countdown timer, and tabs for mouse, keyboard, robot project and coding challenges. Bright robot style.">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#dff3ff;--card:#fff;--ink:#182a55;--blue:#2457e6;--sun:#ffc832;--go:#0f8a4a;color-scheme:light;box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#101b3a;--card:#1c2b55;--ink:#f1f6ff;--blue:#5c88ff;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#101b3a;--card:#1c2b55;--ink:#f1f6ff;--blue:#5c88ff;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0 auto;max-width:980px;padding:10px;background:var(--bg);color:var(--ink);font:500 1.25rem/1.4 Fredoka,system-ui,sans-serif;text-align:center}
+h1,h2{margin:.3em}
+button,input{font:inherit;border-radius:14px;border:3px solid var(--blue);padding:8px 14px;margin:4px;background:var(--card);color:var(--ink)}
+button{cursor:pointer}button:hover{transform:translateY(-2px)}button:disabled{opacity:.45}
+.go{background:var(--go);border-color:var(--go);color:#fff;font-size:1.4rem}
+.card{background:var(--card);border-radius:22px;padding:14px;margin:10px 0}
+.two{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));text-align:left}.two .card{margin:0}
+#time{font-size:2.6rem;font-weight:700;margin:0 10px;vertical-align:middle}#min{width:90px}
+nav{display:flex;flex-wrap:wrap;justify-content:center}nav .on{background:var(--sun);color:#182a55}
+label{display:block;text-align:left;margin:6px 0}input[type=checkbox]{width:24px;height:24px;vertical-align:middle}
+.b{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;position:relative;width:112px;height:100px;margin:4px 0;border-radius:14px;color:#182a55;background:#ffd23f;border-bottom:7px solid #0003;font-size:1rem;line-height:1.2}.b i{font-style:normal;font-size:2.6rem}.b::after{content:'';position:absolute;right:-9px;top:34px;width:10px;height:24px;border-radius:0 12px 12px 0;background:inherit;z-index:1}.m{background:#4c9aff}.l{background:#c58cff}.row,.zone{display:flex;justify-content:center;align-items:center;flex-wrap:wrap}.drag{margin:0 8px}
+.drag{display:inline-block;touch-action:none;cursor:grab;position:relative;z-index:2}.big{font-size:3.5rem}
+.zone{border:4px dashed var(--blue);border-radius:16px;padding:16px;margin:30px auto;max-width:400px;min-height:90px}
+.msg{min-height:1.6em;font-size:1.5rem}
+.keys button{padding:5px;min-width:40px;margin:2px}.keys .hit{background:var(--sun);color:#182a55}
+.bot{font-size:4rem;display:inline-block;animation:bob 2s infinite}
+@keyframes bob{50%{translate:0 -9px}}body{max-width:1280px;font-size:1.1rem;background:linear-gradient(120deg,var(--bg),#c9b8ff55,#ffd6e855,var(--bg)) var(--bg);background-size:300% 300%;animation:sky 14s ease infinite;min-height:100vh}
+@keyframes sky{50%{background-position:100% 100%}}
+header.card{display:flex;flex-wrap:wrap;gap:4px 16px;align-items:center;justify-content:center;padding:6px;margin:0 0 4px;background:linear-gradient(90deg,#2457e6,#7b3fc4,#c2286b);color:#fff}header h2{font-size:1.3rem;margin:0}#time{font-size:2rem}#min{width:70px}
+button,input{padding:5px 12px}.card{margin:6px 0;padding:10px}h1{font-size:1.8rem}h2{font-size:1.35rem}ul{margin:0;padding-left:22px}label{margin:2px 0}.zone{margin:14px auto;min-height:70px}.bot{font-size:3rem}
+.card{border:3px solid #5c88ff66;animation:pop .5s backwards}@keyframes pop{from{transform:scale(.85);opacity:0}}
+h1{animation:wig 3s ease-in-out infinite}@keyframes wig{50%{transform:rotate(1.5deg) scale(1.04)}}
+.go,.big{animation:pulse 1.6s ease-in-out infinite}@keyframes pulse{50%{scale:1.08}}
+@media(min-width:800px){#main>section:first-child{display:grid;grid-template-columns:2fr 1fr;gap:0 10px}#main>section:first-child>.card:first-child,#main>section:first-child>.card:last-child{grid-column:1/-1}#main>section:first-child>.card:first-child{display:flex;justify-content:center;align-items:center;gap:20px;padding:4px}}
+@media(min-width:800px){header.card{display:grid;grid-template-columns:1fr 1.6fr 1fr}#clock{text-align:left;padding-left:8px}#timer{text-align:right}}
+.rk{display:inline-block;margin:4px 8px;font-size:2.4rem}.rk span,.rk b{display:block}.rk span{animation:bob 1.5s infinite}.blast span{animation:blast 1.2s ease-in forwards}@keyframes blast{to{transform:translateY(-70vh) scale(1.8);opacity:0}}.blast b{color:var(--go)}
+.fly{position:fixed;bottom:-60px;font-size:2rem;pointer-events:none;opacity:.55;animation:up 14s linear infinite}@keyframes up{to{transform:translateY(-115vh) rotate(360deg)}}
+.conf{position:fixed;top:-40px;font-size:1.8rem;pointer-events:none;z-index:9;animation:fall 2.2s ease-in forwards}@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.stagebot{font-size:2.6rem;height:64px;text-align:left}.stagebot span{display:inline-block}.walk span{animation:walk 3s ease-in-out infinite alternate}@keyframes walk{to{transform:translateX(180px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}.fly,.conf{display:none}}
+</style></head><body>
+<header class="card"><div id="clock"></div><div><h2>💻 ICT Skills Practice</h2><div>PictoBlox Junior: My First Animation</div></div>
+<div id="timer">⏳ <span id="time"></span><button id="start">Start</button><button id="pause">Pause</button><button id="reset">Reset</button><label style="display:inline">Minutes <input id="min" type="number" min="1" max="120" value="40"></label></div></header>
+<nav id="nav"></nav><main id="main"></main>
+<script>
+const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
+const tabs=['🏠 Dashboard','🖱️ Mouse','⌨️ Keyboard','🤖 Project','🧩 Coding','🏆 Finish'];
+const B=['<span class="b"><i>🚩</i>Green flag</span>','<span class="b m"><i>➡️</i>Move 10</span>','<span class="b l"><i>💬</i>Say Hello!</span>'];
+let name,done,panels,cur;
+let left=2400,end=0;
+const fmt=()=>$('#time').textContent=left?Math.floor(left/60)+':'+String(left%60).padStart(2,'0'):'Time’s up! 🔔';
+const set=()=>{end=0;left=Math.max(1,Math.min(120,+$('#min').value||40))*60;fmt()};
+$('#start').onclick=()=>{if(!left)set();end=Date.now()+left*1000};$('#pause').onclick=()=>end=0;$('#reset').onclick=$('#min').onchange=set;
+setInterval(()=>{if(end){left=Math.max(0,Math.ceil((end-Date.now())/1000));if(!left)end=0;fmt()}$('#clock').textContent=new Date().toLocaleString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric',hour:'2-digit',minute:'2-digit',second:'2-digit'})},250);
+const say=(p,t)=>$('.msg',p).textContent=t,oops=p=>say(p,'Try again! You can do it! 💪');
+const checks=l=>l.map(t=>`<label><input type="checkbox"> ${t}</label>`).join('');
+function nav(){$('#nav').innerHTML=tabs.map((t,i)=>`<button class="${i==cur?'on':''}" ${i&&!name?'disabled':''}>${t}${done.has(i)?' ⭐':''}</button>`).join('');$$('#nav button').forEach((b,i)=>b.onclick=()=>open(i))}
+function open(i){cur=i;if(i==2)panels[2].load();panels.forEach((p,j)=>p.hidden=j!=i);nav();if(i==5)$('#who').textContent=`${name}, you have ${done.size} of 4 stars ${'⭐'.repeat(done.size)}`;scrollTo(0,0)}
+function party(){for(let j=0;j<24;j++){const c=document.createElement('div');c.className='conf';c.textContent=['⭐','🎉','💖','🤖','✨'][j%5];c.style.left=Math.random()*95+'%';c.style.animationDelay=Math.random()+'s';document.body.append(c);setTimeout(()=>c.remove(),3400)}}
+function win(i,t){done.add(i);party();const p=panels[i];say(p,'⭐ '+t);nav();if(!$('.next',p)){const b=document.createElement('button');b.className='go next';b.textContent='Next level ▶';b.onclick=()=>open(i+1);p.append(b)}}
+function drag(el,zone,drop){let s;el.onpointerdown=e=>{s=[e.clientX,e.clientY];el.setPointerCapture(e.pointerId)};el.onpointermove=e=>{if(s)el.style.transform=`translate(${(e.clientX-s[0])/Z}px,${(e.clientY-s[1])/Z}px)`};el.onpointercancel=()=>{s=0;el.style.transform=''};el.onpointerup=e=>{if(!s)return;s=0;el.style.transform='';const r=zone.getBoundingClientRect();drop(e.clientX>r.left&&e.clientX<r.right&&e.clientY>r.top&&e.clientY<r.bottom)}}
+function order(box,p,seq,finish){let n=0;box.innerHTML='<div class="zone">Drop blocks here</div><div></div>';const z=box.firstChild;seq.forEach(j=>{const d=document.createElement('div');d.className='drag';d.innerHTML=B[j];box.lastChild.append(d);drag(d,z,hit=>{if(!hit||j!=n)return oops(p);if(!n)z.textContent='';z.append(d.firstChild);d.remove();if(++n==3)finish();else say(p,'Great job!')})})}
+
+function dash(p){p.innerHTML=`<div class="card"><div class="bot">🤖</div><h1>Hello, Little Coders!</h1></div>
+<div class="two"><div class="card"><h2>Today I will learn to</h2><ul><li>Use PictoBlox Junior to create an animation.</li><li>Understand that programs contain instructions.</li><li>Arrange coding blocks in the correct order.</li><li>Control a character using coding instructions.</li><li>Improve my mouse and keyboard skills.</li></ul></div>
+<div class="card"><h2>I can</h2>${checks(['Open PictoBlox Junior','Choose a character','Find and connect coding blocks','Make my character move and talk','Run and test my program','Use the mouse and keyboard correctly'])}</div></div>
+<div class="card"><h2>Monthly value: Appreciation</h2><div class="bot">💌💖</div><p><b>“Appreciation means noticing the good things others do and saying THANK YOU!”</b></p><p>🤝 Say thank you when someone helps you.<br>🎉 Celebrate your friends’ achievements.<br>💻 Appreciate and take care of our classroom equipment.</p><p>Let’s appreciate each other and make our classroom a happier place!</p></div>
+<div class="card"><input id="nm" maxlength="20" placeholder="Write your name" autocomplete="off" aria-label="Your name"><button class="go">Let’s start our ICT challenges!</button><div class="msg"></div></div>`;
+const go=()=>{const v=$('#nm',p).value.trim();if(!v)return say(p,'Please write your name first 😊');name=v;open(1)};$('button',p).onclick=go;$('#nm',p).onkeydown=e=>{if(e.key=='Enter')go()}}
+
+function mouse(p){p.innerHTML='<div class="card"><h1>Master the mouse!</h1><h2 class="task"></h2><div class="play"></div><div class="msg"></div><div class="score">Score: 0 of 5</div></div>';
+const play=$('.play',p);let n=0;
+const task=(t,h)=>{$('.task',p).textContent=t;play.innerHTML=h};
+const ok=()=>{$('.score',p).textContent=`Score: ${++n} of 5`;say(p,'Great job!');steps[n]?steps[n]():(task('Mouse master!',''),win(1,'Amazing mouse skills!'))};
+const steps=[()=>{task('Move the pointer onto the target.','<button class="big">🎯</button>');$('button',play).onpointerenter=ok},
+()=>{task('Click the computer once.','<button class="big">🍌</button><button class="big">💻</button><button class="big">⚽</button>');$$('button',play).forEach((b,i)=>b.onclick=()=>i==1?ok():oops(p))},
+()=>{task('Double-click the folder.','<button class="big">📁</button>');$('button',play).ondblclick=ok},
+()=>{task('Drag the robot into its home.','<div class="drag big">🤖</div><div class="zone">🏠 Robot home</div>');drag($('.drag',play),$('.zone',play),h=>h?ok():oops(p))},
+()=>{task('Drag the Move block into the coding area.',`<div class="drag">${B[1]}</div><div class="zone">Coding area</div>`);drag($('.drag',play),$('.zone',play),h=>h?ok():oops(p))}];steps[0]()}
+
+function keyboard(p){p.innerHTML='<div class="card"><h1>Blast off your name! 🚀</h1><h2 class="task"></h2><div class="pad"></div><div class="keys"></div><div class="msg"></div></div>';
+const pad=$('.pad',p),k=$('.keys',p),task=$('.task',p);let letters=[],n=0,built;
+const mark=()=>{$$('button',k).forEach(b=>b.classList.toggle('hit',b.textContent==letters[n]));if(letters[n])task.textContent='Press the letter '+letters[n]};
+const hit=c=>{if(n>=letters.length)return;if(c.toUpperCase()!=letters[n])return say(p,'Try again! Find '+letters[n]+' 💪');const r=pad.children[n];r.classList.add('blast');r.firstChild.textContent='💥';setTimeout(()=>r.firstChild.textContent='🚀',300);say(p,'Whoosh! 🚀');n++;mark();if(n==letters.length){task.textContent='All rockets launched!';win(2,'Amazing typing, '+name+'!')}};
+p.load=()=>{if(!name||built==name)return;built=name;n=0;$('.next',p)?.remove();say(p,'');
+letters=[...name.toUpperCase()].filter(c=>/[\p{L}\p{N}]/u.test(c));
+pad.innerHTML=letters.map(c=>`<div class="rk"><span>🚀</span><b>${c}</b></div>`).join('');
+const rows=['QWERTYUIOP','ASDFGHJKL','ZXCVBNM'],extra=[...new Set(letters.filter(c=>!/[A-Z]/.test(c)))].join('');if(extra)rows.push(extra);
+k.innerHTML=rows.map(r=>'<div>'+[...r].map(c=>`<button>${c}</button>`).join('')+'</div>').join('');
+$$('button',k).forEach(b=>b.onclick=()=>hit(b.textContent));mark()};
+document.onkeydown=e=>{if(cur==2&&e.key.length==1&&e.key!=' '&&!e.ctrlKey&&!e.metaKey&&e.target.tagName!='INPUT')hit(e.key)}}
+
+function project(p){p.innerHTML='<div class="card"><h1>Make your robot move and talk!</h1><div class="step"></div><div class="msg"></div></div>';
+const S=[['Open PictoBlox Junior and start a new project.',0],['Choose a robot or character.',0],['Find Events and drag in the green flag block.',1],['Find Motion and add Move 10 Steps.',2],['Find Looks and add Say “Hello!”',3],['Click the green flag. Watch your robot move and talk!',3],['Change 10 to 20 steps, change the greeting and run it again.',3]];
+let n=0;const box=$('.step',p),draw=()=>{const b=B.slice(0,S[n][1]).join('');box.innerHTML=`<h2>Step ${n+1} of 7</h2><p>${S[n][0]}</p><div class="stagebot ${n>2?'walk':''}"><span>🤖${n>3?'💬 '+(n==6?'Hi, friends!':'Hello!'):''}</span></div><div class="row">${n==6?b.replace('10','20').replace('Hello!','Hi, friends!'):b}</div><button class="go">I did it ✔</button>`;$('button',box).onclick=e=>{if(n<6){n++;draw()}else{e.target.disabled=true;win(3,'Amazing coding!')}}};draw()}
+
+function coding(p){p.innerHTML='<div class="card"><h1>Think like a programmer!</h1><h2 class="task"></h2><div class="play"></div><div class="msg"></div></div>';
+const play=$('.play',p),title=t=>$('.task',p).textContent=t;
+const quiz=(q,a,why,then)=>{title(q);play.innerHTML=a.map(t=>`<button>${t}</button>`).join('');$$('button',play).forEach((b,i)=>b.onclick=()=>{if(i)return oops(p);say(p,'⭐ '+why);$$('button',play).forEach(x=>x.disabled=true);then()})};
+const c3=()=>{quiz('Challenge 3: Find the mistake. We have “Move 10 steps” and “Say Hello!” but the green flag does nothing. What is missing?',[B[0]+'<br>The green flag block',B[1]+'<br>Another Move block'],'Yes! The program needs a start block.',()=>win(4,'You are a little programmer!'))};
+const c2=()=>quiz('Challenge 2: The SAY block comes before the MOVE block. What happens?',[B[2]+B[1]+'<br>The robot talks first',B[1]+B[2]+'<br>The robot moves first'],'Blocks run from left to right, so it talks first.',()=>{const b=document.createElement('button');b.className='go';b.textContent='Challenge 3';b.onclick=()=>{say(p,'');c3()};play.append(document.createElement('br'),b)});
+title('Challenge 1: Drag the blocks into the correct order.');order(play,p,[2,0,1],()=>{say(p,'Amazing coding! Watch your robot go!');play.insertAdjacentHTML('beforeend','<div class="stagebot walk"><span>🤖💬 Hello!</span></div>');setTimeout(c2,3500)})}
+
+function finish(p){p.innerHTML=`<div class="card"><div class="bot">🏆</div><h1>I am a Little Coder!</h1><h2 id="who"></h2>${checks(['I practised using the mouse','I practised using the keyboard','I created my robot animation','I tested my coding blocks','I appreciated and encouraged my classmates'])}<div class="msg"></div><button>Next player</button></div>`;
+p.onchange=()=>{if($$('input',p).every(x=>x.checked))say(p,'Keep Exploring, Keep Creating, and Keep Coding! 🎉')};$('button',p).onclick=init}
+
+function init(){name='';done=new Set();$('#main').innerHTML='';panels=[dash,mouse,keyboard,project,coding,finish].map(f=>{const p=document.createElement('section');$('#main').append(p);f(p);return p});panels[2].load();open(0)}
+let Z=1;
+function fit(){const m=$('#main');m.style.zoom=1;Z=innerWidth<800?1:Math.max(.55,Math.min(1,(innerHeight-m.offsetTop-12)/m.scrollHeight));m.style.zoom=Z}
+['🚀','⭐','🤖','💻','🖱️','⌨️','🧩','💖'].forEach((x,j)=>{const f=document.createElement('div');f.className='fly';f.textContent=x;f.style.left=(j*13+2)+'%';f.style.animationDelay=-j*1.9+'s';document.body.append(f)});
+set();init();
+new MutationObserver(fit).observe($('#main'),{childList:true,subtree:true,characterData:true,attributeFilter:['hidden']});addEventListener('resize',fit);document.fonts.ready.then(fit);fit();
+</script></body></html>
